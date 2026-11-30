@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+Clients/
+*.xlsx
+
+.tools/
+
+Configuration/*.json
+!Configuration/TEST-001.json
+Logs/
+*.exe
+*.zip
+*.csv

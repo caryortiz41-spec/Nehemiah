@@ -1,0 +1,20 @@
+# Read-only collectors; requires Windows PowerShell 5.1.
+function Invoke-ExtendedAudit {
+    SaveCsv 'Network' (Collect 'Network' { Get-NetIPConfiguration | Select-Object InterfaceAlias,InterfaceIndex,@{n='IPv4';e={$_.IPv4Address.IPAddress -join '; '}},@{n='Gateway';e={$_.IPv4DefaultGateway.NextHop -join '; '}},@{n='DNS';e={$_.DNSServer.ServerAddresses -join '; '}} })
+    SaveCsv 'Drivers' (Collect 'Drivers' { Get-CimInstance Win32_PnPSignedDriver | Select-Object DeviceName,DriverVersion,DriverDate,Manufacturer,IsSigned })
+    SaveCsv 'DeviceErrors' (Collect 'Device errors' { Get-CimInstance Win32_PnPEntity | Where-Object {$_.ConfigManagerErrorCode -ne 0} | Select-Object Name,ConfigManagerErrorCode })
+    SaveCsv 'Recovery' (Collect 'Restore points' { Get-ComputerRestorePoint | Select-Object SequenceNumber,Description,CreationTime })
+    SaveCsv 'Encryption' (Collect 'BitLocker' { Get-BitLockerVolume | Select-Object MountPoint,VolumeStatus,ProtectionStatus,EncryptionPercentage })
+    SaveCsv 'TPM' (Collect 'TPM' { Get-Tpm | Select-Object TpmPresent,TpmReady,ManufacturerIdTxt,ManufacturerVersion })
+    SaveCsv 'SecureBoot' (Collect 'Secure Boot' { [pscustomobject]@{Enabled=(Confirm-SecureBootUEFI)} })
+    SaveCsv 'Performance' (Collect 'Performance' { Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory | Select-Object AvailableMBytes,PercentCommittedBytesInUse,PagesPersec })
+    SaveCsv 'PageFile' (Collect 'Page file' { Get-CimInstance Win32_PageFileUsage | Select-Object Name,AllocatedBaseSize,CurrentUsage,PeakUsage })
+    SaveCsv 'PhysicalDisks' (Collect 'Physical disks' { Get-PhysicalDisk | Select-Object FriendlyName,MediaType,HealthStatus,OperationalStatus,Size })
+    SaveCsv 'Backup' ([pscustomobject]@{Status='Unverified';Reason='Confirm backup destination, last successful job and test restoration with administrator.'})
+    SaveCsv 'AntivirusProviders' (Collect 'Antivirus providers' { Get-CimInstance -Namespace root/SecurityCenter2 -ClassName AntiVirusProduct | Select-Object displayName,productState })
+    SaveCsv 'Battery' (Collect 'Battery' { Get-CimInstance Win32_Battery | Select-Object Name,BatteryStatus,EstimatedChargeRemaining })
+    SaveCsv 'LocalAdministrators' (Collect 'Local administrators' { Get-LocalGroupMember -SID 'S-1-5-32-544' | Select-Object Name,ObjectClass,PrincipalSource })
+    SaveCsv 'Activation' (Collect 'Activation' { Get-CimInstance SoftwareLicensingProduct | Where-Object {$_.PartialProductKey -and $_.ApplicationID -eq '55c92734-d682-4d71-983e-d6ec3f16059f'} | Select-Object Name,LicenseStatus })
+    SaveCsv 'WindowsRelease' (Collect 'Windows release' { Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' | Select-Object DisplayVersion,EditionID,CurrentBuild,UBR })
+    SaveCsv 'WinRE' (Collect 'Windows RE' { $output = & reagentc.exe /info 2>&1; if($LASTEXITCODE -ne 0){throw 'reagentc failed'}; [pscustomobject]@{Output=($output -join ' ')} })
+}

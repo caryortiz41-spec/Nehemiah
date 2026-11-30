@@ -1,0 +1,47 @@
+NEHEMIAH — Workstation Management Suite
+Assess. Restore. Protect.
+Created by Cary Ortiz (c) 2026
+v1.0 RC1 — FRIEND TEST EDITION — NOT FOR PRODUCTION
+
+Thank you for testing! Use only your own authorized, backed-up, noncritical Windows 10 or 11 computer.
+Extract the entire ZIP into a local folder. Do not launch from inside the ZIP.
+Double-click Launch-Nehemiah.cmd. Keep your existing Windows security settings and execution policy.
+If Windows blocks the program, stop and report the exact message.
+
+Please test:
+1. Welcome screen, navigation, readability and window sizing.
+2. Dashboard: Verify USB package and Pilot readiness report.
+3. Keep TEST-001 selected. Run an initial audit if you consent to local hardware/software inventory collection.
+4. Review Inventory, Reports, Restore Preview, Protect Review and Watch proposal.
+5. Connect: open the guide only. Do not install remote software or enable unattended access.
+6. Close and reopen the application. Confirm the completed audit is visible.
+
+Do not run experimental Apply utilities, install updates, register scheduled tasks, or configure backups.
+The test can write local audit and review records into the extracted folder.
+Update assessment may contact configured update services; skip it if you prefer.
+No data is automatically sent to Cary. Do not send raw audit files, serial numbers, account names,
+remote access IDs, passwords, or unredacted screenshots. Share only your feedback unless you separately
+agree to provide specific sanitized evidence.
+
+Feedback (copy into an email or text message):
+Windows version/build:
+PowerShell version, if known:
+Display resolution/scaling:
+Launch: Pass / Fail / Not tested
+Navigation and readability: Pass / Fail / Not tested
+Package verification: Pass / Fail / Not tested
+Readiness report: Pass / Fail / Not tested
+Audit: Pass / Fail / Not tested
+Inventory: Pass / Fail / Not tested
+Reports: Pass / Fail / Not tested
+Restore preview: Pass / Fail / Not tested
+Protect review: Pass / Fail / Not tested
+Watch proposal: Pass / Fail / Not tested
+Connect guide: Pass / Fail / Not tested
+Reopen and latest audit: Pass / Fail / Not tested
+What worked well:
+What was confusing:
+Exact error message (remove personal information):
+Other suggestions:
+
+Send feedback to Cary using your existing contact method.

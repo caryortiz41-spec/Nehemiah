@@ -4,21 +4,19 @@
 
 Created by Cary Ortiz © 2026.
 
-Nehemiah is an independent Windows workstation management project designed around evidence-based IT operations, preventive maintenance, security review, and accountable automation.
+Windows workstation assessment, preventive maintenance, security review and evidence-based IT management. Version 1.0 RC1 is a test candidate, not approved for production.
 
-## Features
-
-- Read-only workstation assessment and hardware/software inventory
-- Separate technical and client-facing reports
-- Maintenance previews and security review
-- Auditable maintenance history and backup evidence review
+## Capabilities
+- Read-only hardware and software assessment
+- Separate technical and client-facing reports and Excel inventory
+- Maintenance previews, security review and audit history
 - Authorized remote-support enrollment documentation
-- Package integrity checks and pilot readiness diagnostics
+- Package integrity and readiness diagnostics
 
-## Status
+## Testing
+The original RC1 passed 79 automated checks on Linux. Windows functional validation is outstanding. This sanitized snapshot has not been independently retested. See `FRIEND-TEST.txt` and `WINDOWS-TEST.md`. Source checkout does not include the release checksum manifest. Use a backed-up, authorized noncritical Windows computer.
 
-Version 1.0 RC1 is a development release candidate. On the original development snapshot, 79 automated checks passed on Linux, including PowerShell syntax checks and synthetic runtime assertions. Windows 10/11 functional validation is outstanding. Not approved for production deployment.
+## Responsible technology management
+Explicit authorization, evidence preservation, privacy-conscious reporting and human oversight are central design principles. This is not an AI policy research project. No actual client configuration, audit records, credentials or original Git history are included.
 
-This project demonstrates responsible technology management through explicit authorization, evidence preservation, privacy-conscious reporting, and human oversight. It is not itself an AI policy research project.
-
-No client records, credentials, or private development history are intended for this portfolio edition. Source publication is being prepared separately.
+All rights reserved; no open-source license selected.
