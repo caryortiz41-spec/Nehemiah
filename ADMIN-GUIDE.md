@@ -22,6 +22,13 @@ After the authorized visit, close the audit application and copy the audit folde
 
 Replace the example paths and client ID with the authorized client values. The importer retains incomplete audits for review, verifies copied bytes using SHA-256, skips identical imports and reports conflicts without replacing existing records. It does not delete USB records or transfer them to a remote service. Resolve conflicts before running finalization.
 
+## Local graphical administration console
+From the source directory, run:
+
+    .venv/bin/python admin_console.py
+
+Select the matching client profile, find or browse to the returned audit folder, then select Import + generate reports. Confirm the local import. The console uses private local storage under ~/.local/share/Nehemiah/Clients; no remote transfer is performed. Conflicts stop report generation. Use the output buttons to open the Excel inventory, report directory and audit history. Requires Linux, Tkinter and openpyxl. Keep the USB connected until import finishes.
+
 ## administrator workstation processing
 For test records in the current USB release, run from the Nehemiah source directory:
     .venv/bin/python finalize.py /path/to/pilot/Clients/TEST-001 Configuration/TEST-001.json
