@@ -52,3 +52,16 @@ class GuiContract(unittest.TestCase):
         self.assertIn("catch{$splash=$null}",gui)
         self.assertIn("if($splash){",gui)
         self.assertIn("Enter Command Center",gui)
+
+    def test_audit_context_read_only(self):
+        root=Path(__file__).resolve().parents[1]
+        audit=(root/"Nehemiah.ps1").read_text()
+        gui=(root/"Nehemiah-GUI.ps1").read_text()
+        self.assertIn("SaveCsv 'AuditContext'",audit)
+        self.assertIn("WindowsBuiltInRole]::Administrator",audit)
+        self.assertIn("PartOfDomain",audit)
+        self.assertNotIn("-Verb RunAs",audit)
+        self.assertIn("'AuditContext'",gui)
+        findings=(root/"Modules/Findings.ps1").read_text()
+        self.assertIn("EffectiveAdministrator",findings)
+        self.assertIn("privileges do not establish consent",findings)

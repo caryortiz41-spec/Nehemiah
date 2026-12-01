@@ -31,6 +31,22 @@ $cpu = Collect 'CPU' { Get-CimInstance Win32_Processor }
 $uuid = Collect 'UUID' { (Get-CimInstance Win32_ComputerSystemProduct).UUID }
 $asset = [pscustomobject]@{AssetID=$uuid; ComputerName=$env:COMPUTERNAME; Manufacturer=$pc.Manufacturer; Model=$pc.Model; Serial=$bios.SerialNumber; BIOS=$bios.SMBIOSBIOSVersion; Windows=$os.Caption; Version=$os.Version; Build=$os.BuildNumber; RAMGB=$(if($null -ne $pc.TotalPhysicalMemory){[math]::Round($pc.TotalPhysicalMemory/1GB,2)}else{'Unverified'}); CPU=($cpu.Name -join '; '); LastBoot=$os.LastBootUpTime; AuditDate=(Get-Date -Format o)}
 SaveCsv 'Workstations' $asset
+# Record the effective token and observed membership; do not request elevation.
+SaveCsv 'AuditContext' (Collect 'Audit privilege and membership' {
+  $identity=[Security.Principal.WindowsIdentity]::GetCurrent()
+  try{
+    $principal=New-Object Security.Principal.WindowsPrincipal($identity)
+    $elevated=$principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+    [pscustomobject]@{
+      EffectiveAdministrator=$elevated
+      DomainJoined=$(if($null -ne $pc -and $null -ne $pc.PartOfDomain){[string]$pc.PartOfDomain}else{'Unverified'})
+      DomainOrWorkgroup=$pc.Domain
+      PowerShellVersion=$PSVersionTable.PSVersion.ToString()
+      Note='Effective token only; does not establish account eligibility or authorization. No elevation requested.'
+    }
+  }finally{$identity.Dispose()}
+})
+
 $apps = Collect 'Software' { Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*','HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue | Where-Object DisplayName | Select-Object @{n='AssetID';e={$uuid}},DisplayName,DisplayVersion,Publisher,InstallDate }
 SaveCsv 'Software' $apps
 SaveCsv 'Storage' (Collect 'Storage' { Get-CimInstance Win32_DiskDrive | Select-Object @{n='AssetID';e={$uuid}},Model,SerialNumber,Size,FirmwareRevision,Status })

@@ -122,7 +122,7 @@ function OpenAuditReport([string]$edition){
 function ShowInventoryGrid($kind,$grid){
  $grid.Columns.Clear()
  $grid.Rows.Clear()
- if($kind -notin @('Workstations','Software','Storage','Volumes','Memory','Graphics','Findings','Drivers','Updates','Remote Support')){return}
+ if($kind -notin @('Workstations','Software','Storage','Volumes','Memory','Graphics','Findings','Drivers','Updates','AuditContext','Remote Support')){return}
  $latest=LatestCompletedAudit
  if(!$latest){$status.Text='No completed audit for this workstation and client.';return}
  $path=Join-Path $latest.FullName ($kind+'.csv')
@@ -294,7 +294,7 @@ function ShowPage($name){
   'Inventory' {
    $selector=New-Object Windows.Forms.ComboBox
    $selector.SetBounds(26,150,260,30); $selector.DropDownStyle='DropDownList'
-   $selector.Items.AddRange([object[]]@('Workstations','Software','Storage','Volumes','Memory','Graphics','Findings','Drivers','Updates','Remote Support'))
+   $selector.Items.AddRange([object[]]@('Workstations','Software','Storage','Volumes','Memory','Graphics','Findings','Drivers','Updates','AuditContext','Remote Support'))
    $content.Controls.Add($selector)
    $grid=New-Object Windows.Forms.DataGridView
    $grid.SetBounds(26,194,665,245); $grid.ReadOnly=$true

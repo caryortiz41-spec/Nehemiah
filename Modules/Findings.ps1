@@ -39,6 +39,14 @@ function Get-AuditFindings {
     Add-Finding 'Client applications' 'Unverified' 'Business application functionality not tested.' 'Confirm critical application and peripheral operation with staff.'
     Add-Finding 'System integrity' 'Unverified' 'Repair and integrity scans not performed.' 'Schedule approved diagnostics when appropriate.'
     Add-Finding 'Remote support' 'Unverified' 'Unattended access and connection not verified.' 'Confirm authorization and test remote support.'
+    $context=@(Read-Evidence 'AuditContext')
+    if($context.Count -ne 1 -or $context[0].EffectiveAdministrator -notin @('True','False')){
+        Add-Finding 'Audit permissions' 'Unverified' 'Effective administrator privileges could not be determined.' 'Confirm permissions with the authorized administrator.'
+    }elseif($context[0].EffectiveAdministrator -eq 'False'){
+        Add-Finding 'Audit permissions' 'Informational' 'Audit ran without an effective administrator token; some diagnostics may be restricted.' 'Review collection errors; repeat only if authorized.'
+    }else{
+        Add-Finding 'Audit permissions' 'Informational' 'Audit ran with an effective administrator token.' 'Confirm authorization separately; privileges do not establish consent.'
+    }
     foreach($err in $errorsFound){ Add-Finding 'Collection' 'Unverified' 'A diagnostic could not be completed.' 'See technical report for details.' }
     $findings.ToArray()
 }

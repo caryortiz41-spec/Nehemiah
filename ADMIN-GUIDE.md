@@ -16,7 +16,7 @@ Use a backed-up, authorized noncritical Windows 10/11 test PC. Open the newest p
 9. Compare: inspect client records; use planning.py on administrator workstation for before/after comparison.
 
 ## administrator workstation processing
-For test records in the current USB release, run from ~/Nehemiah:
+For test records in the current USB release, run from the Nehemiah source directory:
     .venv/bin/python finalize.py /path/to/pilot/Clients/TEST-001 Configuration/TEST-001.json
 This creates Reports and Inventory/Master-Inventory.xlsx in the selected client directory. Prefer copying records into a restricted local directory before processing; adjust the client path accordingly. Do not mix client folders. Tokenized incomplete audits are excluded, and legacy audits need both baseline HTML reports. A completion marker is not proof that every diagnostic succeeded.
 
@@ -24,7 +24,7 @@ This creates Reports and Inventory/Master-Inventory.xlsx in the selected client 
 The GUI remains preview/review-only except for recording evidence. Experimental Apply and task registration scripts require separate authorized testing before deployment. Verify backups, recovery and maintenance windows. No forced restart is requested by Nehemiah; native update policies may still restart a computer. Do not assume a restore point substitutes for a data backup.
 
 ## Troubleshooting
-If launch fails, retain the console error and check existing policy, PowerShell 5.1, USB access and package hashes. If a diagnostic is denied, record the limitation; repeat elevated only if authorized. If the audit is interrupted, retain the evidence and run a new audit. If a report is missing, confirm the selected client and completed audit. Protect technical files, hardware IDs and remote-support records using restricted storage.
+If launch fails, retain the console error and check existing policy, PowerShell 5.1, USB access and package hashes. AuditContext.csv records effective administrator token status and observed domain/workgroup membership in restricted technical records. It does not request elevation or prove authorization. If a diagnostic is denied, record the limitation; repeat elevated only if authorized. If the audit is interrupted, retain the evidence and run a new audit. If a report is missing, confirm the selected client and completed audit. Protect technical files, hardware IDs and remote-support records using restricted storage.
 
 ## Backup hosting
 Provider selection remains open. No destination, NAS account, cloud provider or client data transfer is configured by Nehemiah.
