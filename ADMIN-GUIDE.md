@@ -15,6 +15,13 @@ Use a backed-up, authorized noncritical Windows 10/11 test PC. Open the newest p
 8. Connect: inspect installer evidence and read enrollment instructions. Record only authorized, manually verified remote-support evidence. Never enter credentials. Actual installation, connection and revocation occur separately.
 9. Compare: inspect client records; use planning.py on administrator workstation for before/after comparison.
 
+## Import returned audit evidence
+After the authorized visit, close the audit application and copy the audit folders into restricted local storage using the import utility. Use a private, access-controlled destination, not a synced or shared folder. From the source directory, run:
+
+    .venv/bin/python import_audits.py /path/to/pilot/Clients/TEST-001 /path/to/private/Clients/TEST-001 TEST-001
+
+Replace the example paths and client ID with the authorized client values. The importer retains incomplete audits for review, verifies copied bytes using SHA-256, skips identical imports and reports conflicts without replacing existing records. It does not delete USB records or transfer them to a remote service. Resolve conflicts before running finalization.
+
 ## administrator workstation processing
 For test records in the current USB release, run from the Nehemiah source directory:
     .venv/bin/python finalize.py /path/to/pilot/Clients/TEST-001 Configuration/TEST-001.json

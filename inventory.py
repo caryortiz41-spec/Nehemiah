@@ -12,7 +12,7 @@ from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.table import Table, TableStyleInfo
 
-SHEETS = ("Workstations", "Software", "Storage", "Volumes", "Memory", "Graphics", "Updates", "Startup", "Firewall", "Defender", "Events", "Remote Support", "Findings", "Network", "Drivers", "Recovery", "Backup", "Performance", "DeviceErrors", "Encryption", "TPM", "SecureBoot", "PageFile", "PhysicalDisks", "AntivirusProviders", "Battery", "LocalAdministrators", "Activation", "WindowsRelease", "WinRE")
+SHEETS = ("Workstations", "Software", "Storage", "Volumes", "Memory", "Graphics", "Updates", "Startup", "Firewall", "Defender", "Events", "Remote Support", "Findings", "Network", "Drivers", "Recovery", "Backup", "Performance", "DeviceErrors", "Encryption", "TPM", "SecureBoot", "PageFile", "PhysicalDisks", "AntivirusProviders", "Battery", "LocalAdministrators", "Activation", "WindowsRelease", "WinRE", "AuditContext")
 def read_csv(path):
     with path.open(encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
