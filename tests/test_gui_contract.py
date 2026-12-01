@@ -45,3 +45,10 @@ class GuiContract(unittest.TestCase):
         self.assertIn("$content.AutoScroll=$true",gui)
         self.assertIn("$grid.Anchor='Top, Bottom, Left, Right'",gui)
         self.assertIn("No findings were recorded. Health status is unverified.",gui)
+
+    def test_optional_startup_artwork(self):
+        gui=(Path(__file__).resolve().parents[1]/"Nehemiah-GUI.ps1").read_text()
+        self.assertIn("Branding/Splash.png",gui)
+        self.assertIn("catch{$splash=$null}",gui)
+        self.assertIn("if($splash){",gui)
+        self.assertIn("Enter Command Center",gui)

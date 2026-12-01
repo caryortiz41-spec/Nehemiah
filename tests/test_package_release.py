@@ -47,3 +47,15 @@ class ReleaseTests(unittest.TestCase):
             (root/"Nehemiah.ps1").unlink()
             (root/"Nehemiah.ps1").symlink_to(root/"README.txt")
             with self.assertRaisesRegex(ValueError, "Symlink"): build(root, root/"pilot.zip")
+
+    def test_optional_splash_included_and_hashed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            self.fixture(root)
+            splash=root/"Branding/Splash.png"
+            splash.write_bytes(b"synthetic artwork")
+            out=root/"pilot.zip"
+            self.assertEqual(build(root,out),len(FILES)+1)
+            with zipfile.ZipFile(out) as z:
+                self.assertEqual(z.read("Nehemiah/Branding/Splash.png"),b"synthetic artwork")
+                self.assertIn(hashlib.sha256(splash.read_bytes()).hexdigest()+"  ./Branding/Splash.png",z.read("Nehemiah/SHA256SUMS.txt").decode())

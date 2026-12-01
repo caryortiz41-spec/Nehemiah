@@ -379,6 +379,23 @@ $form.Add_Shown({
  $welcome.ShowInTaskbar=$false
  $welcome.MaximizeBox=$false
  $welcome.MinimizeBox=$false
+ $mark=$null
+ $splash=$null
+ $splashPath=Join-Path $root 'Branding/Splash.png'
+ try{
+  if(Test-Path -LiteralPath $splashPath -PathType Leaf){
+   $splash=[Drawing.Image]::FromFile($splashPath)
+  }
+ }catch{$splash=$null}
+ if($splash){
+  $welcome.ClientSize=New-Object Drawing.Size(800,520)
+  $mark=New-Object Windows.Forms.PictureBox
+  $mark.SetBounds(0,0,800,450)
+  $mark.SizeMode='Zoom'
+  $mark.Image=$splash
+  $welcome.Controls.Add($mark)
+  $enter=ButtonAt $welcome 'Enter Command Center' 270 462 260 44
+ }else{
  if(Test-Path -LiteralPath $logoPath){
   $mark=New-Object Windows.Forms.PictureBox
   $mark.SetBounds(250,15,120,120); $mark.SizeMode='Zoom'
@@ -399,6 +416,11 @@ $form.Add_Shown({
  $welcome.CancelButton=$enter
  $credit=LabelAt $welcome 'Created by Cary Ortiz (c) 2026' 20 370 580 25 9 $gold
  $credit.TextAlign='MiddleCenter'
+
+ }
+ $enter.DialogResult=[Windows.Forms.DialogResult]::OK
+ $welcome.AcceptButton=$enter
+ $welcome.CancelButton=$enter
  try{[void]$welcome.ShowDialog($form)}
  finally{if($mark -and $mark.Image){$mark.Image.Dispose()};$welcome.Dispose()}
 })

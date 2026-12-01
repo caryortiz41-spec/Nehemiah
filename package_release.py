@@ -24,7 +24,8 @@ PRIVATE = re.compile(r"/home/[^/\s]+/|/media/[^/\s]+/|@(?:gmail|proton)\.(?:com|
 def collect(root):
     root = root.resolve(strict=True)
     result = {}
-    for name in FILES:
+    optional = ("Branding/Splash.png",) if (root / "Branding/Splash.png").exists() or (root / "Branding/Splash.png").is_symlink() else ()
+    for name in (*FILES, *optional):
         path = root / name
         if any(p.is_symlink() for p in (path, *path.parents) if p != root and root in p.parents):
             raise ValueError(f"Symlink not permitted: {name}")
