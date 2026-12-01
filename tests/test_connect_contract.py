@@ -21,3 +21,12 @@ class ConnectContract(unittest.TestCase):
         self.assertIn("Operator attestation",record)
         self.assertIn("Revocation must be performed separately",record)
         self.assertNotIn("Start-Process",record)
+
+    def test_explicit_installer_review_is_paired_and_nonexecuting(self):
+        source=(Path(__file__).resolve().parents[1]/"Modules/Connect-Review.ps1").read_text()
+        self.assertIn("[bool]$InstallerPath -ne [bool]$ExpectedSHA256",source)
+        self.assertIn("^[0-9a-fA-F]{64}$",source)
+        self.assertIn("publisher verification still required",source)
+        self.assertIn("Operator-supplied digest",source)
+        self.assertIn("Review does not authorize or execute installation.",source)
+        self.assertNotIn("Start-Process",source)
