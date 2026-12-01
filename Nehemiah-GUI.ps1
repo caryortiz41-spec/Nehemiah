@@ -13,6 +13,8 @@ $form=New-Object Windows.Forms.Form
 $form.Text='NEHEMIAH | Workstation Management Suite'
 $form.ClientSize=New-Object Drawing.Size(960,680)
 $form.MinimumSize=$form.Size
+$form.AutoScaleMode='Dpi'
+$form.AutoScroll=$true
 $form.StartPosition='CenterScreen'
 $form.BackColor=$navy
 $form.ForeColor=$white
@@ -46,9 +48,13 @@ $client.SetBounds(20,129,180,28); $client.Text='TEST-001'
 $form.Controls.Add($client)
 $content=New-Object Windows.Forms.Panel
 $content.SetBounds(220,100,720,505); $content.BackColor=$panelColor
+$content.AutoScroll=$true
 $content.Anchor='Top, Bottom, Left, Right'; $form.Controls.Add($content)
 $status=LabelAt $form 'Pilot build - Windows validation required.' 20 620 900 25 10 $white
-$null=LabelAt $form 'Created by Cary Ortiz (c) 2026' 660 649 285 24 9 $gold
+$status.Anchor='Bottom, Left, Right'
+$status.AutoEllipsis=$true
+$creditLabel=LabelAt $form 'Created by Cary Ortiz (c) 2026' 660 649 285 24 9 $gold
+$creditLabel.Anchor='Bottom, Right'
 function ValidClient { $client.Text -match '^[a-zA-Z0-9][a-zA-Z0-9 _-]{0,60}$' }
 function OpenRecords($sub){
  if(!(ValidClient)){$status.Text='Invalid client ID.';return}
@@ -254,7 +260,7 @@ function ShowPage($name){
      $critical=@($rows | Where-Object Status -eq 'Critical').Count
      $warning=@($rows | Where-Object Status -eq 'Warning').Count
      $unknown=@($rows | Where-Object Status -eq 'Unverified').Count
-     $summary="Critical: $critical | Warnings: $warning | Unverified: $unknown"
+     $summary=if($rows.Count){"Critical: $critical | Warnings: $warning | Unverified: $unknown"}else{'No findings were recorded. Health status is unverified.'}
     }else{$summary='Completed audit found, but findings are unavailable.'}
    }
    $null=LabelAt $content $summary 26 240 640 40 12 $white
@@ -292,6 +298,7 @@ function ShowPage($name){
    $content.Controls.Add($selector)
    $grid=New-Object Windows.Forms.DataGridView
    $grid.SetBounds(26,194,665,245); $grid.ReadOnly=$true
+   $grid.Anchor='Top, Bottom, Left, Right'
    $grid.AllowUserToAddRows=$false; $grid.AllowUserToDeleteRows=$false
    $grid.AutoSizeColumnsMode='DisplayedCells'; $grid.BackgroundColor=$navy
    $grid.DefaultCellStyle.BackColor=$panelColor; $grid.DefaultCellStyle.ForeColor=$white
@@ -367,7 +374,9 @@ $form.Add_Shown({
  $welcome.StartPosition='CenterParent'
  $welcome.BackColor=$navy
  $welcome.ForeColor=$white
+ $welcome.AutoScaleMode='Dpi'
  $welcome.FormBorderStyle='FixedDialog'
+ $welcome.ShowInTaskbar=$false
  $welcome.MaximizeBox=$false
  $welcome.MinimizeBox=$false
  if(Test-Path -LiteralPath $logoPath){
@@ -385,6 +394,7 @@ $form.Add_Shown({
  $enter=ButtonAt $welcome 'Enter Command Center' 180 275 260 44
  $enter.DialogResult=[Windows.Forms.DialogResult]::OK
  $welcome.AcceptButton=$enter
+ $welcome.CancelButton=$enter
  $credit=LabelAt $welcome 'Created by Cary Ortiz (c) 2026' 20 330 580 25 9 $gold
  $credit.TextAlign='MiddleCenter'
  try{[void]$welcome.ShowDialog($form)}

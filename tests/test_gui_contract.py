@@ -37,3 +37,11 @@ class GuiContract(unittest.TestCase):
         self.assertIn("[double]::TryParse($v.FreeSpace",findings)
         self.assertIn("$free -lt 0",findings)
         self.assertIn("No physical disk health evidence collected",findings)
+
+    def test_layout_and_empty_findings(self):
+        gui=(Path(__file__).resolve().parents[1]/"Nehemiah-GUI.ps1").read_text()
+        self.assertIn("$form.AutoScaleMode='Dpi'",gui)
+        self.assertIn("$status.Anchor='Bottom, Left, Right'",gui)
+        self.assertIn("$content.AutoScroll=$true",gui)
+        self.assertIn("$grid.Anchor='Top, Bottom, Left, Right'",gui)
+        self.assertIn("No findings were recorded. Health status is unverified.",gui)
