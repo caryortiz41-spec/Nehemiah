@@ -1,5 +1,5 @@
 # Nehemiah deployment checklist
-Pilot v1.0-RC1 — not approved for production
+Pilot v1.0-RC2 — not approved for production
 
 ## Before testing
 - [ ] Identify noncritical Windows 10 and Windows 11 test PCs.

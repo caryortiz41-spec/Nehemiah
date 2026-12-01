@@ -1,4 +1,4 @@
-# Nehemiah v1.0-RC1 - read-only audit development build
+# Nehemiah v1.0-RC2 - read-only audit development build
 # Created by Cary Ortiz (c) 2026
 param([string]$ClientId, [string]$RunToken)
 $ErrorActionPreference = 'Stop'
@@ -57,7 +57,7 @@ $org = $client
 $profilePath = Join-Path $root "Configuration/$client.json"
 if(Test-Path $profilePath){ $org = (Get-Content $profilePath -Raw | ConvertFrom-Json).organization }
 $head="<h1>NEHEMIAH</h1><p>Assess. Restore. Protect.</p><h2>$([System.Net.WebUtility]::HtmlEncode($org))</h2>"
-$foot='<footer>Created by Cary Ortiz &copy; 2026 | Read-only audit v1.0-RC1</footer>'
+$foot='<footer>Created by Cary Ortiz &copy; 2026 | Read-only audit v1.0-RC2</footer>'
 $tech=$head+'<h2>Technical audit</h2>'+($asset | ConvertTo-Html -Fragment | Out-String)
 foreach($f in Get-ChildItem $run -Filter '*.csv') { $tech += '<h2>'+[System.Net.WebUtility]::HtmlEncode($f.BaseName)+'</h2>'+ (Import-Csv $f.FullName | ConvertTo-Html -Fragment | Out-String) }
 $tech += '<h2>Collection errors</h2><pre>'+[System.Net.WebUtility]::HtmlEncode(($errorsFound -join "`n"))+'</pre>'

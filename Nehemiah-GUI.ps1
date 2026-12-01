@@ -1,4 +1,4 @@
-# Nehemiah v1.0-RC1 Command Center -- Windows PowerShell 5.1
+# Nehemiah v1.0-RC2 Command Center -- Windows PowerShell 5.1
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 [Windows.Forms.Application]::EnableVisualStyles()
@@ -41,7 +41,7 @@ if(Test-Path -LiteralPath $logoPath){
 }
 $null=LabelAt $form 'NEHEMIAH' 105 10 600 47 28 $gold
 $null=LabelAt $form 'Assess. Restore. Protect.' 108 58 560 26 12 $gold
-$null=LabelAt $form 'PILOT | v1.0-RC1' 770 25 180 30 10 $white
+$null=LabelAt $form 'PILOT | v1.0-RC2' 770 25 180 30 10 $white
 $null=LabelAt $form 'Client ID' 20 101 150 24 10 $white
 $client=New-Object Windows.Forms.TextBox
 $client.SetBounds(20,129,180,28); $client.Text='TEST-001'
@@ -370,7 +370,7 @@ $form.Add_FormClosing({param($sender,$eventArgs)
 $form.Add_Shown({
  $welcome=New-Object Windows.Forms.Form
  $welcome.Text='Welcome to Nehemiah'
- $welcome.ClientSize=New-Object Drawing.Size(620,365)
+ $welcome.ClientSize=New-Object Drawing.Size(620,405)
  $welcome.StartPosition='CenterParent'
  $welcome.BackColor=$navy
  $welcome.ForeColor=$white
@@ -381,7 +381,7 @@ $form.Add_Shown({
  $welcome.MinimizeBox=$false
  if(Test-Path -LiteralPath $logoPath){
   $mark=New-Object Windows.Forms.PictureBox
-  $mark.SetBounds(255,15,110,110); $mark.SizeMode='Zoom'
+  $mark.SetBounds(250,15,120,120); $mark.SizeMode='Zoom'
   $mark.Image=[Drawing.Image]::FromFile($logoPath)
   $welcome.Controls.Add($mark)
  }
@@ -389,13 +389,15 @@ $form.Add_Shown({
  $heading.TextAlign='MiddleCenter'
  $tag=LabelAt $welcome 'Assess. Restore. Protect.' 20 185 580 36 15 $gold
  $tag.TextAlign='MiddleCenter'
- $notice=LabelAt $welcome 'Workstation Management Suite | Windows pilot - not for production' 20 225 580 42 10 $white
+ $notice=LabelAt $welcome 'WORKSTATION MANAGEMENT SUITE | v1.0 RC2' 20 225 580 28 11 $white
  $notice.TextAlign='MiddleCenter'
- $enter=ButtonAt $welcome 'Enter Command Center' 180 275 260 44
+ $warning=LabelAt $welcome 'AUTHORIZED WINDOWS TEST SYSTEMS ONLY - NOT FOR PRODUCTION' 20 260 580 28 10 $gold
+ $warning.TextAlign='MiddleCenter'
+ $enter=ButtonAt $welcome 'Enter Command Center' 180 305 260 44
  $enter.DialogResult=[Windows.Forms.DialogResult]::OK
  $welcome.AcceptButton=$enter
  $welcome.CancelButton=$enter
- $credit=LabelAt $welcome 'Created by Cary Ortiz (c) 2026' 20 330 580 25 9 $gold
+ $credit=LabelAt $welcome 'Created by Cary Ortiz (c) 2026' 20 370 580 25 9 $gold
  $credit.TextAlign='MiddleCenter'
  try{[void]$welcome.ShowDialog($form)}
  finally{if($mark -and $mark.Image){$mark.Image.Dispose()};$welcome.Dispose()}

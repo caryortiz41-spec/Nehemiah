@@ -1,7 +1,7 @@
 NEHEMIAH — Workstation Management Suite
 Assess. Restore. Protect.
 Created by Cary Ortiz (c) 2026
-v1.0 RC1 — FRIEND TEST EDITION — NOT FOR PRODUCTION
+v1.0 RC2 — FRIEND TEST EDITION — NOT FOR PRODUCTION
 
 Thank you for testing! Use only your own authorized, backed-up, noncritical Windows 10 or 11 computer.
 Extract the entire ZIP into a local folder. Do not launch from inside the ZIP.

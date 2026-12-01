@@ -37,7 +37,7 @@ def collect(root):
                 content = content.replace(old, new)
             if PRIVATE.search(content):
                 raise ValueError(f"Private marker in {name}")
-            data = content.encode("utf-8")
+            data = content.encode("utf-8-sig" if path.suffix.lower() == ".ps1" else "utf-8")
         result[name] = data
     return result
 

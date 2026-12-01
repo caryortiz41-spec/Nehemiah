@@ -47,7 +47,7 @@ def document(title, organization, body, kind):
             '<title>'+esc(title)+'</title><style>'+STYLE+'</style><main><header>'
             '<svg width="54" height="54" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 22H28V35H42V22H58V35H72V22H88V84H12Z M12 51H88 M12 68H88 M36 35V51 M64 35V51 M26 51V68 M74 51V68 M50 68V84" fill="none" stroke="#d6ad60" stroke-width="4"/></svg>'
             '<div class="brand">NEHEMIAH</div><div class="tag">Assess. Restore. Protect.</div><h1>'+esc(title)+'</h1><p>'+esc(organization)+' | '+esc(kind)+'</p></header>'
-            +body+'<footer>Created by Cary Ortiz © 2026 | Nehemiah development v1.0-RC1</footer></main></html>')
+            +body+'<footer>Created by Cary Ortiz © 2026 | Nehemiah development v1.0-RC2</footer></main></html>')
 
 def render(folder, profile, output=None):
     output = output or folder

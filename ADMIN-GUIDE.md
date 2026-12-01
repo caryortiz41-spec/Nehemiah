@@ -1,4 +1,4 @@
-# Nehemiah administrator guide — v1.0-RC1 pilot
+# Nehemiah administrator guide — v1.0-RC2 pilot
 Assess. Restore. Protect. | Created by Cary Ortiz © 2026
 
 ## First use
@@ -16,7 +16,7 @@ Use a backed-up, authorized noncritical Windows 10/11 test PC. Open the newest p
 9. Compare: inspect client records; use planning.py on administrator workstation for before/after comparison.
 
 ## administrator workstation processing
-For test records in the current USB release, run from the Nehemiah source directory:
+For test records in the current USB release, run from ~/Nehemiah:
     .venv/bin/python finalize.py /path/to/pilot/Clients/TEST-001 Configuration/TEST-001.json
 This creates Reports and Inventory/Master-Inventory.xlsx in the selected client directory. Prefer copying records into a restricted local directory before processing; adjust the client path accordingly. Do not mix client folders. Tokenized incomplete audits are excluded, and legacy audits need both baseline HTML reports. A completion marker is not proof that every diagnostic succeeded.
 

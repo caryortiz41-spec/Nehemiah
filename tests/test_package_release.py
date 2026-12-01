@@ -21,6 +21,7 @@ class ReleaseTests(unittest.TestCase):
             out = root / "pilot.zip"
             self.assertEqual(build(root, out), len(FILES))
             with zipfile.ZipFile(out) as z:
+                self.assertTrue(z.read("Nehemiah/Nehemiah.ps1").startswith(b"\xef\xbb\xbf"))
                 self.assertEqual(set(z.namelist()), {"Nehemiah/"+n for n in (*FILES,"SHA256SUMS.txt")})
                 for line in z.read("Nehemiah/SHA256SUMS.txt").decode().splitlines():
                     digest, name = line.split("  ./", 1)

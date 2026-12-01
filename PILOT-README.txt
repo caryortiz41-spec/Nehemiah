@@ -1,6 +1,6 @@
 NEHEMIAH | Assess. Restore. Protect.
 Created by Cary Ortiz (c) 2026
-v1.0-RC1 TEST CANDIDATE - NOT FOR PRODUCTION
+v1.0-RC2 TEST CANDIDATE - NOT FOR PRODUCTION
 
 Start with Launch-Nehemiah.cmd on an authorized noncritical Windows test PC.
 TEST-001 is now the default client for the initial pilot.
@@ -16,4 +16,4 @@ Includes enrollment evidence recording, backup evidence review, and separate exp
 
 See ADMIN-GUIDE.md and DEPLOYMENT-CHECKLIST.md before testing.
 
-Feature freeze: RC1 uses the existing branded welcome screen and manual authorized RustDesk workflow. Cosmetic upgrades and automated installation are deferred until after functional testing. Friend test instructions are in FRIEND-TEST.txt.
+RC2 adds interface refinements, completed-audit planning guards, and installer evidence review. Remote installation remains manual and explicitly authorized. Windows functional testing is required. Friend test instructions are in FRIEND-TEST.txt.
